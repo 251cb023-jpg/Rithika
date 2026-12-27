@@ -1,0 +1,301 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Task Management System</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f1f5fb;
+    padding: 30px;
+}
+
+.container {
+    max-width: 750px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px #0001;
+}
+
+h1 {
+    text-align: center;
+    color: #173778;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #777;
+    margin-bottom: 25px;
+}
+
+.input-area {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+input {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+button {
+    padding: 11px 15px;
+    border: none;
+    border-radius: 6px;
+    background: #2457e6;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+.stats {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.stat {
+    flex: 1;
+    background: #edf3ff;
+    padding: 15px;
+    text-align: center;
+    border-radius: 8px;
+}
+
+.stat h3 {
+    color: #173778;
+    font-size: 14px;
+}
+
+.stat p {
+    font-size: 25px;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+ul {
+    list-style: none;
+}
+
+li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 13px;
+    border-bottom: 1px solid #eee;
+}
+
+.task-text {
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+.completed {
+    text-decoration: line-through;
+    color: green;
+}
+
+.actions {
+    display: flex;
+    gap: 5px;
+}
+
+.done-btn {
+    background: #159b72;
+}
+
+.delete-btn {
+    background: #e05262;
+}
+
+.empty {
+    text-align: center;
+    padding: 20px;
+    color: #888;
+}
+
+@media(max-width:500px) {
+    body { padding: 10px; }
+    .container { padding: 18px; }
+    .input-area { flex-direction: column; }
+    .stats { flex-direction: column; }
+    li { flex-wrap: wrap; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Student Task Manager</h1>
+    <p class="subtitle">Organize Your Daily Student Activities</p>
+
+    <div class="input-area">
+        <input type="text" id="taskInput"
+               placeholder="Enter your task">
+
+        <button onclick="addTask()">Add Task</button>
+    </div>
+
+    <div class="stats">
+        <div class="stat">
+            <h3>Total Tasks</h3>
+            <p id="total">0</p>
+        </div>
+
+        <div class="stat">
+            <h3>Completed</h3>
+            <p id="completed">0</p>
+        </div>
+
+        <div class="stat">
+            <h3>Pending</h3>
+            <p id="pending">0</p>
+        </div>
+    </div>
+
+    <h3 style="margin-bottom:15px;color:#173778;">
+        My Tasks
+    </h3>
+
+    <ul id="taskList"></ul>
+
+</div>
+
+<script>
+
+let tasks = JSON.parse(localStorage.getItem("studentTasks")) || [];
+
+function saveTasks() {
+    localStorage.setItem("studentTasks", JSON.stringify(tasks));
+}
+
+function addTask() {
+
+    let input = document.getElementById("taskInput");
+    let taskName = input.value.trim();
+
+    if (taskName === "") {
+        alert("Please enter a task!");
+        return;
+    }
+
+    tasks.push({
+        id: Date.now(),
+        name: taskName,
+        completed: false
+    });
+
+    input.value = "";
+
+    saveTasks();
+    displayTasks();
+}
+
+function completeTask(id) {
+
+    tasks = tasks.map(task => {
+        if (task.id === id) {
+            task.completed = !task.completed;
+        }
+        return task;
+    });
+
+    saveTasks();
+    displayTasks();
+}
+
+function deleteTask(id) {
+
+    if (!confirm("Are you sure you want to delete this task?")) {
+        return;
+    }
+
+    tasks = tasks.filter(task => task.id !== id);
+
+    saveTasks();
+    displayTasks();
+}
+
+function displayTasks() {
+
+    let list = document.getElementById("taskList");
+
+    list.innerHTML = "";
+
+    if (tasks.length === 0) {
+        list.innerHTML =
+            '<p class="empty">No tasks available. Add your first task!</p>';
+    }
+
+    tasks.forEach(task => {
+
+        let li = document.createElement("li");
+
+        let name = document.createElement("span");
+        name.className = "task-text" +
+            (task.completed ? " completed" : "");
+        name.textContent = task.name;
+
+        let actions = document.createElement("div");
+        actions.className = "actions";
+
+        let done = document.createElement("button");
+        done.className = "done-btn";
+        done.textContent = task.completed ? "Undo" : "Complete";
+        done.onclick = () => completeTask(task.id);
+
+        let remove = document.createElement("button");
+        remove.className = "delete-btn";
+        remove.textContent = "Delete";
+        remove.onclick = () => deleteTask(task.id);
+
+        actions.appendChild(done);
+        actions.appendChild(remove);
+
+        li.appendChild(name);
+        li.appendChild(actions);
+
+        list.appendChild(li);
+    });
+
+    document.getElementById("total").textContent = tasks.length;
+
+    let completedCount =
+        tasks.filter(task => task.completed).length;
+
+    document.getElementById("completed").textContent =
+        completedCount;
+
+    document.getElementById("pending").textContent =
+        tasks.length - completedCount;
+}
+
+displayTasks();
+
+</script>
+
+</body>
+</html>
+
+
