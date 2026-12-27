@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Task Management - Modules</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f0f3fa;
+    padding: 30px;
+}
+.container {
+    max-width: 900px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+}
+h1 {
+    text-align: center;
+    color: #173778;
+}
+.module {
+    background: #eef3ff;
+    padding: 18px;
+    margin: 15px 0;
+    border-left: 5px solid #2457e6;
+    border-radius: 8px;
+}
+h3 {
+    color: #173778;
+}
+button {
+    background: #2457e6;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+#summary {
+    display: none;
+    background: #e6f7ee;
+    padding: 15px;
+    margin-top: 15px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h1>Student Task Management System</h1>
+<h2>System Module Division</h2>
+
+<div class="module">
+<h3>1. User Interface Module</h3>
+<p>Displays the main page, task input box and buttons.</p>
+</div>
+
+<div class="module">
+<h3>2. Task Creation Module</h3>
+<p>Allows students to add new daily tasks.</p>
+</div>
+
+<div class="module">
+<h3>3. Task Display Module</h3>
+<p>Displays all added tasks in an organized list.</p>
+</div>
+
+<div class="module">
+<h3>4. Task Completion Module</h3>
+<p>Allows students to mark tasks as completed and undo them.</p>
+</div>
+
+<div class="module">
+<h3>5. Task Deletion Module</h3>
+<p>Allows students to delete unwanted tasks.</p>
+</div>
+
+<div class="module">
+<h3>6. Task Statistics Module</h3>
+<p>Displays total, completed and pending tasks.</p>
+</div>
+
+<div class="module">
+<h3>7. Local Storage Module</h3>
+<p>Stores task information in browser storage.</p>
+</div>
+
+<button onclick="showSummary()">View Module Summary</button>
+
+<div id="summary">
+<h3>Module Summary</h3>
+<p>Total Modules: 7</p>
+<p>Project: Student Task Management System</p>
+<p>Technology: HTML, CSS and JavaScript</p>
+<p>Status: Completed</p>
+</div>
+</div>
+
+<script>
+function showSummary() {
+    const box = document.getElementById("summary");
+    box.style.display =
+        box.style.display === "block" ? "none" : "block";
+}
+</script>
+
+</body>
+</html>
